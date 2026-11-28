@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Login - Nemora Atelier</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #fff8f6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #514345;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .login-card {
+      background-color: #ffffff;
+      border-radius: 24px;
+      padding: 40px 32px;
+      max-width: 420px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(132, 79, 90, 0.08);
+      border: 1px solid rgba(132, 79, 90, 0.15);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .login-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .brand-logo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 28px;
+      color: #844f5a;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .login-subtitle {
+      font-size: 13px;
+      color: #888888;
+    }
+    .role-switcher {
+      display: flex;
+      background-color: #fff1ed;
+      padding: 4px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .role-btn {
+      flex: 1;
+      padding: 10px 0;
+      border-radius: 9999px;
+      border: none;
+      background-color: transparent;
+      color: #666666;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.3s ease;
+    }
+    .role-btn.active {
+      background-color: #844f5a;
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(132, 79, 90, 0.2);
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #844f5a;
+    }
+    .form-input {
+      background-color: #fff8f6;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      border: 1px solid rgba(132, 79, 90, 0.2);
+      outline: none;
+      font-family: inherit;
+      color: #333333;
+      transition: border-color 0.2s ease;
+    }
+    .form-input:focus {
+      border-color: #844f5a;
+    }
+    .submit-btn {
+      width: 100%;
+      background-color: #844f5a;
+      color: #ffffff;
+      padding: 14px 0;
+      border-radius: 9999px;
+      border: none;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background-color 0.2s ease;
+    }
+    .submit-btn:hover {
+      background-color: #6e3f49;
+    }
+    .back-link-container {
+      text-align: center;
+    }
+    .back-link {
+      font-size: 12px;
+      color: #aaaaaa;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      transition: color 0.2s ease;
+    }
+    .back-link:hover {
+      color: #844f5a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Card Login Box -->
+  <div class="login-card">
+    
+    <!-- Header Title -->
+    <div class="login-header">
+      <a href="login.html" class="brand-logo">Nemora Atelier</a>
+      <p class="login-subtitle">Silakan masuk untuk melanjutkan penyewaan.</p>
+    </div>
+
+    <!-- Pilihan Role (User vs Admin) -->
+    <div class="role-switcher">
+      <button type="button" id="tab-user" onclick="switchRole('user')" class="role-btn active">Sebagai User</button>
+      <button type="button" id="tab-admin" onclick="switchRole('admin')" class="role-btn">Sebagai Admin</button>
+    </div>
+
+    <!-- Form Login mengarah ke proses_login.php -->
+    <form action="proses_login.php" method="POST" style="display: flex; flex-direction: column; gap: 16px;">
+      
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <!-- id="email-input" ditambahkan agar terhubung dengan Javascript di bawah -->
+        <input type="email" id="email-input" name="email" required placeholder="user@nemora.com" class="form-input" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" required placeholder="••••••••" class="form-input" />
+      </div>
+
+      <button type="submit" class="submit-btn">Masuk Sekarang</button>
+    </form>
+
+    <!-- Link Menuju Register -->
+    <div style="text-align: center; font-size: 12px; color: #888;">
+      Belum punya akun? <a href="register.php" style="color: #844f5a; text-decoration: underline;">Daftar di sini</a>
+    </div>
+
+    <!-- Link Kembali ke Beranda -->
+    <div class="back-link-container">
+      <a href="login.html" class="back-link">Kembali ke Beranda</a>
+    </div>
+
+  </div> <!-- Penutup .login-card yang tadinya kurang -->
+
+  <!-- Script Ganti Placeholder saat Tombol Role Diklik -->
+  <script>
+    let activeRole = 'user';
+
+    function switchRole(role) {
+      activeRole = role;
+      const tabUser = document.getElementById('tab-user');
+      const tabAdmin = document.getElementById('tab-admin');
+      const emailInput = document.getElementById('email-input');
+
+      if (role === 'user') {
+        tabUser.classList.add('active');
+        tabAdmin.classList.remove('active');
+        emailInput.placeholder = "user@nemora.com";
+      } else {
+        tabAdmin.classList.add('active');
+        tabUser.classList.remove('active');
+        emailInput.placeholder = "admin@nemora.com";
+      }
+    }
+  </script>
+</body>
+</html>
